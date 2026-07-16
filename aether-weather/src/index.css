@@ -1,0 +1,143 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Manrope:wght@200..800&family=JetBrains+Mono:wght@100..800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --aether-bg: #05060b;
+  --aether-text: #f2f4f8;
+  --aether-accent: #ccff00;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--aether-bg);
+  color: var(--aether-text);
+  font-family: "Manrope", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl shadow-2xl;
+  }
+
+  .glass-strong {
+    @apply bg-white/10 backdrop-blur-2xl border border-white/15 rounded-3xl shadow-2xl;
+  }
+}
+
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-size: 400% 400%;
+  animation: aurora 20s ease infinite;
+  transition: background-image 0.8s ease;
+}
+
+.theme-clear_day {
+  background-image: linear-gradient(135deg, #0f2027 0%, #203a43 40%, #2c5364 70%, #00c6ff 100%);
+}
+
+.theme-clear_night {
+  background-image: linear-gradient(135deg, #05060b 0%, #0f2027 50%, #203a43 100%);
+}
+
+.theme-cloudy {
+  background-image: linear-gradient(135deg, #05060b 0%, #2c3e50 50%, #4ca1af 100%);
+}
+
+.theme-rain {
+  background-image: linear-gradient(135deg, #05060b 0%, #141e30 50%, #243b55 100%);
+}
+
+.theme-snow {
+  background-image: linear-gradient(135deg, #05060b 0%, #1c2e4a 50%, #5d7188 100%);
+}
+
+.theme-thunder {
+  background-image: linear-gradient(135deg, #05060b 0%, #240b36 50%, #4a2c6d 100%);
+}
+
+.theme-fog {
+  background-image: linear-gradient(135deg, #05060b 0%, #3e5151 50%, #6e7f80 100%);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.temp-curve {
+  filter: drop-shadow(0 0 6px rgba(204, 255, 0, 0.5));
+}
+
+.search-glow:focus-within {
+  box-shadow:
+    0 0 0 2px rgba(204, 255, 0, 0.3),
+    0 0 24px rgba(204, 255, 0, 0.15);
+}
+
+.shake {
+  animation: shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes shake {
+  10%,
+  90% {
+    transform: translateX(-1px);
+  }
+
+  20%,
+  80% {
+    transform: translateX(2px);
+  }
+
+  30%,
+  50%,
+  70% {
+    transform: translateX(-4px);
+  }
+
+  40%,
+  60% {
+    transform: translateX(4px);
+  }
+}
+
+.leaflet-container {
+  background: #05060b;
+}
